@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Astro Portfolio | Loading Screen</title>
+    <link rel="icon" type="image/svg+xml" href="saturn.svg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b2bee",
+                        "background-dark": "#0a0a14",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-background-dark text-white overflow-hidden font-display;
+            }
+        }
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #12122b 0%, #0a0a14 100%);
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+        .orbit-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .orbit-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(43, 43, 238, 0.15);
+            border-radius: 50%;
+        }
+        .orbiting-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #2b2bee;
+            border-radius: 50%;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px #2b2bee, 0 0 30px #2b2bee;
+        }
+        .glow-pulse {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(43, 43, 238, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .name-glow {
+            text-shadow: 0 0 20px rgba(43, 43, 238, 0.4), 0 0 40px rgba(43, 43, 238, 0.2);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+    <div class="star-field">
+        <div class="star w-1 h-1 top-10 left-20"></div>
+        <div class="star w-0.5 h-0.5 top-40 left-80"></div>
+        <div class="star w-1 h-1 top-60 left-1/4"></div>
+        <div class="star w-0.5 h-0.5 bottom-20 left-10"></div>
+        <div class="star w-1.5 h-1.5 top-1/3 right-1/4"></div>
+        <div class="star w-0.5 h-0.5 top-10 right-10"></div>
+        <div class="star w-1 h-1 bottom-40 right-20"></div>
+        <div class="star w-0.5 h-0.5 top-1/2 right-1/3"></div>
+        <div class="star w-1 h-1 bottom-10 right-1/2"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 blur-[120px] rounded-full">
+        </div>
+    </div>
+    <div class="relative flex flex-col items-center justify-center w-full max-w-4xl px-6">
+        <div class="orbit-container">
+            <div class="glow-pulse"></div>
+            <div class="orbit-ring">
+                <div class="orbiting-dot"></div>
+            </div>
+            <div class="relative z-10 text-center">
+                <h1 class="text-7xl md:text-8xl font-bold tracking-[0.25em] text-white name-glow leading-none">
+                    Vijay<br /><span class="opacity-90">Prasad</span>
+                </h1>
+            </div>
+        </div>
+        <div class="mt-16 flex flex-col items-center gap-4 w-full max-w-xs">
+            <div class="w-full space-y-4">
+                <div class="flex justify-between items-center px-1">
+                    <span class="text-[10px] text-primary font-bold tracking-[0.3em] uppercase">Initializing...</span>
+                    <span class="text-lg font-light font-mono text-white/60">68%</span>
+                </div>
+                <div class="h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
+                    <div class="h-full bg-primary shadow-[0_0_10px_#2b2bee]" style="width: 68%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hidden">
+        <img data-alt="Abstract blue space nebula pattern background"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeNJKgYpKBoBwBQ4xfCvC3I6_PfX3CHj3aaN588UJaaSMt3M5WNy1Ze2zWPhVAdYzaPmK_O3ydldrRLgBojhuBjF6hZEwc1ZzoamAYpMafIwPs2GTg6EStY5s8uW3U1mn0qTkc3cynCJqYD7wcQbTpCHz28WxzNc-qB3TsXezGst7lvhqHXqFGvIEOBifJqVzFcfU0duQRVumdfn6g9gyWt3gO6BijmNyUCYlMN1qW_D7blBYHqL38YL7lSZk5Lvan7B72ElkC_V8" />
+        <img data-alt="Stylized futuristic circuitry interface overlay element"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDms2Fue26kvVF3KHyQXWMWFEpRLP9irBelHJUM9pqicFdQhEMDMz3jTEeikQeDdh_4CrKDKcMJ4j5_IJqIR0vL3tG8XR2qOr6fewwt0qqkt4HKZAE-uu12mCfKmR3_lCvTa0RKbk-pvbDuAdZUwVEMCKMxThThqYUnyIuCFJolSkeAEAFTNPv3lN-wiW65ldyc860gHfY_Iwfmc1kp5mfPv3WdNmP-1RYx4br8rDGojTferFyMJThzc5hMHIlWjZ08UpBwK9LydJQ" />
+    </div>
+
+</body>
+
+</html>

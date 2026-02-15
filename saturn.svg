@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Planet Saturn -->
+  <circle cx="50" cy="50" r="25" fill="#8b5cf6" />
+  <!-- Saturn's Rings -->
+  <ellipse cx="50" cy="50" rx="45" ry="12" fill="none" stroke="#a855f7" stroke-width="4" transform="rotate(-20 50 50)" opacity="0.8" />
+  <ellipse cx="50" cy="50" rx="38" ry="8" fill="none" stroke="#3b82f6" stroke-width="2" transform="rotate(-20 50 50)" opacity="0.6" />
+</svg>
